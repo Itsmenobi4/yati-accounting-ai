@@ -7,7 +7,7 @@ const API_BASE = "https://yati-accounting-api.fadhilmusyaffa999.workers.dev";
 const API_URL = `${API_BASE}/api/chat`;
 
 const GOOGLE_CLIENT_ID =
-  "16934799287-u0st2gk9enbvu6amuilcbcjetdlad1gt.apps.googleusercontent.com";
+  "16934799287-u0st2k9enbvu6amuilcbcjetdlad1gt.apps.googleusercontent.com";
 
 const STORAGE_KEY = "yati_ai_v2_chats";
 const ACTIVE_CHAT_KEY = "yati_ai_v2_active_chat";
@@ -1377,7 +1377,10 @@ async function sendMessage(customText = null) {
   try {
     const requestBody = {
       message: text || "Tolong analisis gambar yang saya kirim.",
-      history: historySnapshot
+      history: historySnapshot,
+
+      // ID ROOM DIKIRIM KE WORKER UNTUK VISUAL MEMORY
+      chat_id: roomID
     };
 
     if (imagePayload) {
@@ -1388,7 +1391,8 @@ async function sendMessage(customText = null) {
       hasImage: Boolean(imagePayload),
       imageType: imagePayload?.mimeType || null,
       imageSize: imageFile?.size || 0,
-      textLength: text.length
+      textLength: text.length,
+      chatId: roomID
     });
 
     const response = await fetch(API_URL, {
